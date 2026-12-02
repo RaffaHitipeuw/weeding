@@ -6,16 +6,105 @@ import kananImg from './assets/kanan.png';
 import gapBg from './assets/gap.png';
 import bgBride from './assets/bgbride.png';
 import bungaImg from './assets/bunga.png';
+import journeyBg from './assets/bgjourney.png';
+import masjidImg from './assets/masjid.png';
+import auditoriumImg from './assets/auditorium.png';
+import nasheedAudio from './assets/nasheed.mp3';
 
 function App() {
   const secondSectionRef = useRef(null);
   const quoteSectionRef = useRef(null);
   const brideSectionRef = useRef(null);
   const groomSectionRef = useRef(null);
+  const journeySectionRef = useRef(null);
+  const eventSectionRef = useRef(null);
+  const giftSectionRef = useRef(null);
+  const adabSectionRef = useRef(null);
+  const closingSectionRef = useRef(null);
   const [isVisible, setIsVisible] = useState(false);
   const [isQuoteVisible, setIsQuoteVisible] = useState(false);
   const [isBrideVisible, setIsBrideVisible] = useState(false);
   const [isGroomVisible, setIsGroomVisible] = useState(false);
+  const [isJourneyVisible, setIsJourneyVisible] = useState(false);
+  const [isEventVisible, setIsEventVisible] = useState(false);
+  const [isGiftVisible, setIsGiftVisible] = useState(false);
+  const [isAdabVisible, setIsAdabVisible] = useState(false);
+  const [isClosingVisible, setIsClosingVisible] = useState(false);
+  const [showGiftCards, setShowGiftCards] = useState(false);
+  const [copiedAccount, setCopiedAccount] = useState('');
+  const audioRef = useRef(null);
+  const [isPlaying, setIsPlaying] = useState(false);
+
+  useEffect(() => {
+    const startAudioOnFirstInteraction = () => {
+      if (audioRef.current && audioRef.current.paused) {
+        audioRef.current
+          .play()
+          .then(() => {
+            setIsPlaying(true);
+            window.removeEventListener('click', startAudioOnFirstInteraction);
+            window.removeEventListener('touchstart', startAudioOnFirstInteraction);
+            window.removeEventListener('scroll', startAudioOnFirstInteraction);
+          })
+          .catch(() => {});
+      }
+    };
+
+    window.addEventListener('click', startAudioOnFirstInteraction);
+    window.addEventListener('touchstart', startAudioOnFirstInteraction);
+    window.addEventListener('scroll', startAudioOnFirstInteraction);
+
+    return () => {
+      window.removeEventListener('click', startAudioOnFirstInteraction);
+      window.removeEventListener('touchstart', startAudioOnFirstInteraction);
+      window.removeEventListener('scroll', startAudioOnFirstInteraction);
+    };
+  }, []);
+
+  const toggleAudio = (e) => {
+    e.stopPropagation();
+    if (!audioRef.current) return;
+
+    if (audioRef.current.paused) {
+      audioRef.current.play().then(() => setIsPlaying(true)).catch(() => {});
+    } else {
+      audioRef.current.pause();
+      setIsPlaying(false);
+    }
+  };
+
+  const handleCopyAccount = (accountNumber) => {
+    navigator.clipboard.writeText(accountNumber);
+    setCopiedAccount(accountNumber);
+    setTimeout(() => setCopiedAccount(''), 2000);
+  };
+  
+  const [timeLeft, setTimeLeft] = useState({
+    days: 0,
+    hours: 0,
+    minutes: 0,
+    seconds: 0,
+  });
+
+  useEffect(() => {
+    const targetDate = new Date('2026-12-27T08:00:00+07:00').getTime();
+
+    const updateTimer = () => {
+      const now = Date.now();
+      const distance = Math.max(0, targetDate - now);
+
+      setTimeLeft({
+        days: Math.floor(distance / (1000 * 60 * 60 * 24)),
+        hours: Math.floor((distance / (1000 * 60 * 60)) % 24),
+        minutes: Math.floor((distance / 1000 / 60) % 60),
+        seconds: Math.floor((distance / 1000) % 60),
+      });
+    };
+
+    updateTimer();
+    const timerInterval = setInterval(updateTimer, 1000);
+    return () => clearInterval(timerInterval);
+  }, []);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -33,15 +122,35 @@ function App() {
           if (entry.target === groomSectionRef.current && entry.isIntersecting) {
             setIsGroomVisible(true);
           }
+          if (entry.target === journeySectionRef.current && entry.isIntersecting) {
+            setIsJourneyVisible(true);
+          }
+          if (entry.target === eventSectionRef.current && entry.isIntersecting) {
+            setIsEventVisible(true);
+          }
+          if (entry.target === giftSectionRef.current && entry.isIntersecting) {
+            setIsGiftVisible(true);
+          }
+          if (entry.target === adabSectionRef.current && entry.isIntersecting) {
+            setIsAdabVisible(true);
+          }
+          if (entry.target === closingSectionRef.current && entry.isIntersecting) {
+            setIsClosingVisible(true);
+          }
         });
       },
-      { threshold: 0.25 }
+      { threshold: 0.15 }
     );
 
     if (secondSectionRef.current) observer.observe(secondSectionRef.current);
     if (quoteSectionRef.current) observer.observe(quoteSectionRef.current);
     if (brideSectionRef.current) observer.observe(brideSectionRef.current);
     if (groomSectionRef.current) observer.observe(groomSectionRef.current);
+    if (journeySectionRef.current) observer.observe(journeySectionRef.current);
+    if (eventSectionRef.current) observer.observe(eventSectionRef.current);
+    if (giftSectionRef.current) observer.observe(giftSectionRef.current);
+    if (adabSectionRef.current) observer.observe(adabSectionRef.current);
+    if (closingSectionRef.current) observer.observe(closingSectionRef.current);
 
     return () => observer.disconnect();
   }, []);
@@ -276,6 +385,671 @@ function App() {
           &amp; Ibu Wida Ningsih
         </p>
       </section>
+
+      <section
+        ref={journeySectionRef}
+        className="relative z-30 w-full bg-top bg-no-repeat bg-[length:100%_100%] flex flex-col items-center justify-start py-12 px-5 sm:px-8 overflow-hidden"
+        style={{ backgroundImage: `url(${journeyBg})` }}
+      >
+        <div className="w-full max-w-xs sm:max-w-sm bg-white/70  backdrop-blur-xs rounded-2xl shadow-lg border border-white/60 py-8 px-6 sm:px-8 flex flex-col items-center">
+          <img
+            src={bungaImg}
+            alt=""
+            style={{ transitionDelay: '100ms' }}
+            className={`reveal ${isJourneyVisible ? 'show' : ''} w-20 sm:w-24 h-auto mb-2 pointer-events-none select-none`}
+          />
+
+          <h2
+            style={{ transitionDelay: '250ms' }}
+            className={`reveal ${isJourneyVisible ? 'show' : ''} font-birds text-3xl sm:text-4xl text-[#2b4263] text-center mb-6`}
+          >
+            Our Journey
+          </h2>
+
+          <div
+            style={{ transitionDelay: '400ms' }}
+            className={`reveal ${isJourneyVisible ? 'show' : ''} w-full text-left text-[11px] sm:text-xs leading-[1.55] space-y-3.5 text-[#4a6484]`}
+          >
+            <div>
+              <h3 className="font-bodoni text-[#2b4263] text-xs sm:text-sm mb-1">
+                Tentang Takdir, Ikhtiar, dan Penantian
+              </h3>
+              <p className="font-coolvetica mb-3">
+                Ada pertemuan yang tidak pernah direncanakan, bahkan mungkin
+                tidak pernah terbayangkan sebelumnya.
+              </p>
+              <p className="font-coolvetica mb-3">
+                Kami pernah berada di lingkungan yang sama, dalam majelis dan
+                forum yang sama, menapaki jalan menuntut ilmu. Namun, selama
+                itu pula kami tidak saling mengenal apalagi berkomunikasi. Hingga
+                akhirnya, Allah mempertemukan kami melalui jalan yang tidak
+                pernah kami duga.
+              </p>
+              <p className="font-coolvetica">
+                Pada Agustus 2025, melalui perantara seorang guru, proses
+                ta&apos;aruf pun dimulai. Dengan niat baik, istikharah, dan melibatkan
+                keluarga, kami berusaha mengenal satu sama lain dengan cara
+                yang terjaga.
+              </p>
+            </div>
+
+            <div>
+              <h3 className="font-bodoni text-[#2b4263] text-xs sm:text-sm mb-1">
+                Lamaran
+              </h3>
+              <p className="font-coolvetica mb-3">
+                Pada 7 September 2025, sebuah perjalanan dari Garut menuju
+                Lamongan menjadi bagian dari ikhtiar untuk saling mengenal
+                melalui nazhar. Jarak yang jauh, perjalanan yang panjang, dan
+                berbagai hal yang menyertainya menjadi kenangan tersendiri
+                dalam perjalanan ini.
+              </p>
+              <p className="font-coolvetica">
+                Kami menyadari bahwa tidak semua yang baik harus segera
+                dimiliki. Ada waktu yang perlu ditunggu, pengabdian yang harus
+                diselesaikan, serta keluarga yang perlu dimintai restu. Maka, kami
+                belajar untuk bersabar dan menyerahkan setiap urusan kepada
+                Allah.
+              </p>
+            </div>
+
+            <div>
+              <h3 className="font-bodoni text-[#2b4263] text-xs sm:text-sm mb-1">
+                Menikah
+              </h3>
+              <p className="font-coolvetica mb-3">
+                Hingga pada 9 Juli 2026, dengan izin Allah dan restu kedua
+                keluarga, terlaksanalah khitbah sebagai langkah menuju ikatan
+                yang lebih serius.
+              </p>
+              <p className="font-coolvetica mb-3">
+                Alhamdulillah, kini kami memantapkan langkah untuk
+                melangsungkan akad pernikahan pada:
+              </p>
+              <p className="font-coolvetica mb-3">
+                27 Desember 2026
+                <br />
+                Masjid At-Taqwa, Paciran, Lamongan.
+              </p>
+              <p className="font-coolvetica mb-3">
+                Bukan karena kami telah mengetahui bagaimana perjalanan ini
+                akan berakhir, tetapi karena kami percaya bahwa setiap langkah
+                yang diniatkan untuk kebaikan, disertai doa dan tawakal, layak
+                untuk diperjuangkan.
+              </p>
+              <p className="font-coolvetica">
+                Semoga Allah memberkahi pertemuan ini, menyempurnakan
+                ikatan ini, dan menjadikan rumah tangga kami kelak sebagai
+                tempat bertumbuh dalam iman, saling menguatkan dalam
+                ketaatan, serta bersama-sama menuju surga-Nya.
+              </p>
+            </div>
+          </div>
+
+          <p
+            style={{ transitionDelay: '550ms' }}
+            className={`reveal ${isJourneyVisible ? 'show' : ''} font-amiri text-base sm:text-lg text-[#2b4263] text-center mt-6`}
+            dir="rtl"
+          >
+            وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُمْ مِنْ أَنْفُسِكُمْ أَزْوَاجًا لِتَسْكُنُوا إِلَيْهَا
+          </p>
+        </div>
+      </section>
+
+      <section className="relative z-30 w-full bg-[#465872] text-white py-3.5 px-4 flex items-center justify-center">
+        <div className="font-amsterdam flex items-start justify-center gap-2 sm:gap-3 text-center select-none">
+          <div className="flex flex-col items-center">
+            <span className="text-3xl sm:text-4xl leading-none tracking-tight">
+              {String(timeLeft.days).padStart(2, '0')}
+            </span>
+            <span className="text-[9px] sm:text-[10px] tracking-[0.15em] mt-1">
+              DAYS
+            </span>
+          </div>
+
+          <span className="text-2xl sm:text-3xl leading-none pt-0.5">:</span>
+
+          <div className="flex flex-col items-center">
+            <span className="text-3xl sm:text-4xl leading-none tracking-tight">
+              {String(timeLeft.hours).padStart(2, '0')}
+            </span>
+            <span className="text-[9px] sm:text-[10px] tracking-[0.15em] mt-1">
+              HOURS
+            </span>
+          </div>
+
+          <span className="text-2xl sm:text-3xl leading-none pt-0.5">:</span>
+
+          <div className="flex flex-col items-center">
+            <span className="text-3xl sm:text-4xl leading-none tracking-tight">
+              {String(timeLeft.minutes).padStart(2, '0')}
+            </span>
+            <span className="text-[9px] sm:text-[10px] tracking-[0.15em] mt-1">
+              MINUTES
+            </span>
+          </div>
+
+          <span className="text-2xl sm:text-3xl leading-none pt-0.5">:</span>
+
+          <div className="flex flex-col items-center">
+            <span className="text-3xl sm:text-4xl leading-none tracking-tight">
+              {String(timeLeft.seconds).padStart(2, '0')}
+            </span>
+            <span className="text-[9px] sm:text-[10px] tracking-[0.15em] mt-1">
+              SECONDS
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <section
+        ref={eventSectionRef}
+        className="relative z-30 w-full bg-[#fbfcfd] py-14 px-5 flex flex-col items-center justify-center text-center"
+      >
+        <p
+          style={{ transitionDelay: '100ms' }}
+          className={`reveal ${isEventVisible ? 'show' : ''} font-figtree text-[10px] sm:text-xs font-semibold tracking-[0.2em] text-[#6b7280] uppercase mb-1.5`}
+        >
+          SAVE THE DATE
+        </p>
+
+        <h2
+          style={{ transitionDelay: '250ms' }}
+          className={`reveal ${isEventVisible ? 'show' : ''} font-amiri italic text-2xl sm:text-3xl text-[#1e2d42] mb-7`}
+        >
+          Rangkaian Acara
+        </h2>
+
+        <div
+          style={{ transitionDelay: '400ms' }}
+          className={`reveal ${isEventVisible ? 'show' : ''} w-full max-w-[330px] sm:max-w-sm bg-white rounded-3xl border border-[#e5eaf0] shadow-xs py-8 px-5 flex flex-col items-center`}
+        >
+          <h3 className="font-amiri text-xl sm:text-2xl text-[#1e2d42] mb-1.5">
+            Akad Nikah
+          </h3>
+
+          <p className="font-figtree text-[11px] sm:text-xs font-semibold text-[#374151] mb-5">
+            Ahad, 27 Desember 2026 &bull; 07.00 WIB &ndash; Selesai
+          </p>
+
+          <div className="w-full mb-5 flex justify-center">
+            <img
+              src={masjidImg}
+              alt="Masjid Jami' At-Taqwa Paciran"
+              className="w-full max-w-[270px] h-auto object-contain rounded-xl"
+            />
+          </div>
+
+          <h4 className="font-figtree text-sm sm:text-base font-bold text-[#1e2d42] mb-1.5">
+            Masjid Jami&apos; At-Taqwa Paciran
+          </h4>
+
+          <p className="font-figtree text-[11px] sm:text-xs text-[#6b7280] max-w-[250px] leading-relaxed mb-6">
+            Jl. Raya Daendles No. 164, Desa Paciran, Kec. Paciran, Kab. Lamongan, Jawa Timur
+          </p>
+
+          <a
+            href="https://google.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full border border-[#4a6484] text-[#1e2d42] font-figtree text-xs font-semibold hover:bg-[#4a6484] hover:text-white transition-colors"
+          >
+            <svg
+              xmlns="http://w3.org"
+              fill="none"
+              viewBox="0 0 24 24"
+              strokeWidth={1.75}
+              stroke="currentColor"
+              className="w-4 h-4 text-[#4a6484] group-hover:text-white"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"
+              />
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"
+              />
+            </svg>
+            Buka di Google Maps
+          </a>
+        </div>
+
+        <div
+          style={{ transitionDelay: '550ms' }}
+          className={`reveal ${isEventVisible ? 'show' : ''} mt-6 w-full max-w-[330px] sm:max-w-sm bg-white rounded-3xl border border-[#e5eaf0] shadow-xs py-8 px-5 flex flex-col items-center`}
+        >
+          <h3 className="font-amiri text-xl sm:text-2xl text-[#1e2d42] mb-1.5">
+            Resepsi
+          </h3>
+
+          <p className="font-figtree text-[11px] sm:text-xs font-semibold text-[#374151] mb-5">
+            Ahad, 27 Desember 2026 &bull; 09.00 WIB &ndash; Selesai
+          </p>
+
+          <div className="w-full mb-5 flex justify-center">
+            <img
+              src={auditoriumImg}
+              alt="Auditorium KH. Abd. Rahman Syamsuri"
+              className="w-full max-w-[270px] h-auto object-contain rounded-xl"
+            />
+          </div>
+
+          <h4 className="font-figtree text-sm sm:text-base font-bold text-[#1e2d42] mb-1.5">
+            Auditorium KH. Abd. Rahman Syamsuri
+          </h4>
+
+          <p className="font-figtree text-[11px] sm:text-xs text-[#6b7280] max-w-[260px] leading-relaxed mb-6">
+            Komplek Pondok Pesantren Karangasem, Jl. Pondok, Desa Paciran, Kec. Paciran, Kab. Lamongan, Jawa Timur
+          </p>
+
+          <a
+            href="https://google.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full border border-[#4a6484] text-[#1e2d42] font-figtree text-xs font-semibold hover:bg-[#4a6484] hover:text-white transition-colors"
+          >
+            <svg
+              xmlns="http://w3.org"
+              fill="none"
+              viewBox="0 0 24 24"
+              strokeWidth={1.75}
+              stroke="currentColor"
+              className="w-4 h-4 text-[#4a6484]"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"
+              />
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"
+              />
+            </svg>
+            Buka di Google Maps
+          </a>
+        </div>
+      </section>
+
+      <section
+        ref={giftSectionRef}
+        className="relative z-30 w-full bg-[#243b5e] text-white py-14 px-5 flex flex-col items-center justify-center text-center overflow-hidden"
+      >
+        <div
+          style={{ transitionDelay: '100ms' }}
+          className={`reveal ${isGiftVisible ? 'show' : ''} mb-3 text-[#d4af37]`}
+        >
+          <svg
+            xmlns="http://w3.org"
+            fill="none"
+            viewBox="0 0 24 24"
+            strokeWidth={1.6}
+            stroke="currentColor"
+            className="w-8 h-8 mx-auto"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              d="M21 11.25v8.25a1.5 1.5 0 0 1-1.5 1.5H5.25a1.5 1.5 0 0 1-1.5-1.5v-8.25M12 4.875A2.625 2.625 0 1 0 9.375 7.5H12m0-2.625V7.5m0-2.625A2.625 2.625 0 1 1 14.625 7.5H12m0 0V21m-8.625-9.75h18c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125h-18c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125Z"
+            />
+          </svg>
+        </div>
+
+        <h2
+          style={{ transitionDelay: '250ms' }}
+          className={`reveal ${isGiftVisible ? 'show' : ''} font-amiri italic text-2xl sm:text-3xl text-white mb-4`}
+        >
+          Wedding Gift
+        </h2>
+
+        <p
+          style={{ transitionDelay: '400ms' }}
+          className={`reveal ${isGiftVisible ? 'show' : ''} font-figtree text-[11px] sm:text-xs text-white/90 max-w-[310px] sm:max-w-sm leading-relaxed mb-7`}
+        >
+          Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Namun
+          jika memberi adalah ungkapan tanda kasih, kami akan senang hati
+          menerimanya yang tentu akan semakin melengkapi kebahagiaan kami.
+        </p>
+
+        <button
+          type="button"
+          onClick={() => setShowGiftCards((prev) => !prev)}
+          style={{ transitionDelay: '550ms' }}
+          className={`reveal ${isGiftVisible ? 'show' : ''} inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-full bg-white text-[#1e2d42] font-figtree text-xs font-semibold shadow-md hover:bg-blue-50 active:scale-95 transition-all cursor-pointer`}
+        >
+          <svg
+            xmlns="http://w3.org"
+            fill="none"
+            viewBox="0 0 24 24"
+            strokeWidth={1.75}
+            stroke="currentColor"
+            className="w-4 h-4 text-[#243b5e]"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              d="M21 12a2.25 2.25 0 0 0-2.25-2.25H15a3 3 0 1 1-6 0H5.25A2.25 2.25 0 0 0 3 12m18 0v6a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 18v-6m18 0V9M3 12V9m18 0a2.25 2.25 0 0 0-2.25-2.25H5.25A2.25 2.25 0 0 0 3 9m18 0V6a2.25 2.25 0 0 0-2.25-2.25H5.25A2.25 2.25 0 0 0 3 6v3"
+            />
+          </svg>
+          <span>
+            {showGiftCards ? 'Sembunyikan Rekening' : 'Tampilkan Rekening Hadiah'}
+          </span>
+        </button>
+
+        <div
+          className={`grid transition-all duration-500 ease-in-out w-full max-w-[330px] sm:max-w-sm ${
+            showGiftCards
+              ? 'grid-rows-[1fr] opacity-100 mt-7'
+              : 'grid-rows-[0fr] opacity-0 mt-0'
+          }`}
+        >
+          <div className="overflow-hidden flex flex-col gap-4">
+            <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-5 text-left shadow-lg flex flex-col justify-between">
+              <div className="flex items-center justify-between mb-3">
+                <span className="font-figtree text-[10px] font-bold tracking-widest uppercase px-2.5 py-1 rounded-md bg-[#00a39d] text-white">
+                  BSI
+                </span>
+                <span className="font-figtree text-[10px] text-white/70">
+                  Bank Syariah Indonesia
+                </span>
+              </div>
+              <p className="font-figtree text-lg sm:text-xl font-bold tracking-wider text-white mb-0.5">
+                9050924840
+              </p>
+              <p className="font-figtree text-xs text-white/85 mb-4">
+                a.n. Fahmi Zulfikar
+              </p>
+              <button
+                type="button"
+                onClick={() => handleCopyAccount('9050924840')}
+                className="w-full py-2 rounded-xl bg-white text-[#243b5e] font-figtree text-xs font-semibold hover:bg-blue-50 active:scale-98 transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+              >
+                {copiedAccount === '9050924840' ? (
+                  <>
+                    <svg xmlns="http://w3.org" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-4 h-4 text-emerald-600">
+                      <path strokeLinecap="round" strokeLinejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+                    </svg>
+                    <span className="text-emerald-700">Tersalin!</span>
+                  </>
+                ) : (
+                  <>
+                    <svg xmlns="http://w3.org" fill="none" viewBox="0 0 24 24" strokeWidth={1.75} stroke="currentColor" className="w-4 h-4">
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 0 1-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 0 1 1.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 0 0-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 0 1-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 0 0-3.375-3.375h-1.5a1.125 1.125 0 0 1-1.125-1.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H9.75" />
+                    </svg>
+                    <span>Salin Nomor Rekening</span>
+                  </>
+                )}
+              </button>
+            </div>
+
+            <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-5 text-left shadow-lg flex flex-col justify-between">
+              <div className="flex items-center justify-between mb-3">
+                <span className="font-figtree text-[10px] font-bold tracking-widest uppercase px-2.5 py-1 rounded-md bg-[#00a39d] text-white">
+                  BSI
+                </span>
+                <span className="font-figtree text-[10px] text-white/70">
+                  Bank Syariah Indonesia
+                </span>
+              </div>
+              <p className="font-figtree text-lg sm:text-xl font-bold tracking-wider text-white mb-0.5">
+                7234144361
+              </p>
+              <p className="font-figtree text-xs text-white/85 mb-4">
+                a.n. Nuril Fajri Indah Imaniyah
+              </p>
+              <button
+                type="button"
+                onClick={() => handleCopyAccount('7234144361')}
+                className="w-full py-2 rounded-xl bg-white text-[#243b5e] font-figtree text-xs font-semibold hover:bg-blue-50 active:scale-98 transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+              >
+                {copiedAccount === '7234144361' ? (
+                  <>
+                    <svg xmlns="http://w3.org" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-4 h-4 text-emerald-600">
+                      <path strokeLinecap="round" strokeLinejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+                    </svg>
+                    <span className="text-emerald-700">Tersalin!</span>
+                  </>
+                ) : (
+                  <>
+                    <svg xmlns="http://w3.org" fill="none" viewBox="0 0 24 24" strokeWidth={1.75} stroke="currentColor" className="w-4 h-4">
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 0 1-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 0 1 1.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 0 0-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 0 1-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 0 0-3.375-3.375h-1.5a1.125 1.125 0 0 1-1.125-1.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H9.75" />
+                    </svg>
+                    <span>Salin Nomor Rekening</span>
+                  </>
+                )}
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        ref={adabSectionRef}
+        className="relative z-30 w-full bg-[#fbfcfd] py-14 px-5 flex flex-col items-center justify-center"
+      >
+        <p
+          style={{ transitionDelay: '100ms' }}
+          className={`reveal ${isAdabVisible ? 'show' : ''} font-figtree text-[10px] sm:text-xs font-semibold tracking-[0.2em] text-[#6b7280] uppercase text-center mb-1.5`}
+        >
+          ETIKA TAMU UNDANGAN
+        </p>
+
+        <h2
+          style={{ transitionDelay: '250ms' }}
+          className={`reveal ${isAdabVisible ? 'show' : ''} font-amiri italic text-2xl sm:text-3xl text-[#1e2d42] text-center mb-7`}
+        >
+          Adab Menghadiri Acara
+        </h2>
+
+        <div className="w-full max-w-[330px] sm:max-w-sm flex flex-col gap-3.5">
+          {/* Kartu 1: Berpakaian Sopan & Rapi */}
+          <div
+            style={{ transitionDelay: '350ms' }}
+            className={`reveal ${isAdabVisible ? 'show' : ''} w-full bg-[#f4f6f9] rounded-2xl border border-[#e2e8f0] p-4 flex items-start gap-3.5 text-left`}
+          >
+            <div className="text-[#1e2d42] shrink-0 mt-0.5">
+              <svg
+                xmlns="http://w3.org"
+                fill="none"
+                viewBox="0 0 24 24"
+                strokeWidth={1.75}
+                stroke="currentColor"
+                className="w-5 h-5"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M12 8.25a2.25 2.25 0 1 0-2.12-3m2.12 3 8.25 5.25a1.5 1.5 0 0 1-.8 2.75H4.55a1.5 1.5 0 0 1-.8-2.75L12 8.25Z"
+                />
+              </svg>
+            </div>
+            <div>
+              <h3 className="font-figtree text-xs sm:text-sm font-bold text-[#1e2d42] mb-1">
+                Berpakaian Sopan &amp; Rapi
+              </h3>
+              <p className="font-figtree text-[11px] sm:text-xs text-[#6b7280] leading-relaxed">
+                Mengenakan busana muslim atau muslimah yang menutup aurat dan
+                menjaga adab berpakaian di area masjid.
+              </p>
+            </div>
+          </div>
+
+          {/* Kartu 2: Menghormati Waktu Acara */}
+          <div
+            style={{ transitionDelay: '500ms' }}
+            className={`reveal ${isAdabVisible ? 'show' : ''} w-full bg-[#f4f6f9] rounded-2xl border border-[#e2e8f0] p-4 flex items-start gap-3.5 text-left`}
+          >
+            <div className="text-[#1e2d42] shrink-0 mt-0.5">
+              <svg
+                xmlns="http://w3.org"
+                fill="none"
+                viewBox="0 0 24 24"
+                strokeWidth={1.75}
+                stroke="currentColor"
+                className="w-5 h-5"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
+                />
+              </svg>
+            </div>
+            <div>
+              <h3 className="font-figtree text-xs sm:text-sm font-bold text-[#1e2d42] mb-1">
+                Menghormati Waktu Acara
+              </h3>
+              <p className="font-figtree text-[11px] sm:text-xs text-[#6b7280] leading-relaxed">
+                Hadir sesuai jadwal agar dapat mengikuti rangkaian akad nikah dan
+                resepsi dengan khidmat.
+              </p>
+            </div>
+          </div>
+
+          {/* Kartu 3: Mendoakan Kedua Mempelai */}
+          <div
+            style={{ transitionDelay: '650ms' }}
+            className={`reveal ${isAdabVisible ? 'show' : ''} w-full bg-[#f4f6f9] rounded-2xl border border-[#e2e8f0] p-4 flex items-start gap-3.5 text-left`}
+          >
+            <div className="text-[#1e2d42] shrink-0 mt-0.5">
+              <svg
+                xmlns="http://w3.org"
+                fill="none"
+                viewBox="0 0 24 24"
+                strokeWidth={1.75}
+                stroke="currentColor"
+                className="w-5 h-5"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"
+                />
+              </svg>
+            </div>
+            <div>
+              <h3 className="font-figtree text-xs sm:text-sm font-bold text-[#1e2d42] mb-1">
+                Mendoakan Kedua Mempelai
+              </h3>
+              <p className="font-figtree text-[11px] sm:text-xs text-[#6b7280] leading-relaxed">
+                Turut memanjatkan doa keberkahan bagi mempelai: B&acirc;rakall&acirc;hu
+                laka wa b&acirc;raka &lsquo;alaika.
+              </p>
+            </div>
+          </div>
+
+          {/* Kartu 4: Menjaga Kebersihan */}
+          <div
+            style={{ transitionDelay: '800ms' }}
+            className={`reveal ${isAdabVisible ? 'show' : ''} w-full bg-[#f4f6f9] rounded-2xl border border-[#e2e8f0] p-4 flex items-start gap-3.5 text-left`}
+          >
+            <div className="text-[#1e2d42] shrink-0 mt-0.5">
+              <svg
+                xmlns="http://w3.org"
+                fill="none"
+                viewBox="0 0 24 24"
+                strokeWidth={1.75}
+                stroke="currentColor"
+                className="w-5 h-5"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0 0 12 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18M12 6.75h.008v.008H12V6.75Z"
+                />
+              </svg>
+            </div>
+            <div>
+              <h3 className="font-figtree text-xs sm:text-sm font-bold text-[#1e2d42] mb-1">
+                Menjaga Kebersihan
+              </h3>
+              <p className="font-figtree text-[11px] sm:text-xs text-[#6b7280] leading-relaxed">
+                Menjaga ketenangan selama prosesi akad nikah serta kebersihan
+                lingkungan masjid dan auditorium.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer
+        ref={closingSectionRef}
+        className="relative z-30 w-full bg-[#102542] text-white py-14 px-6 flex flex-col items-center justify-center text-center"
+      >
+        <p
+          style={{ transitionDelay: '100ms' }}
+          className={`reveal ${isClosingVisible ? 'show' : ''} font-figtree text-[11px] sm:text-xs text-white/90 max-w-[300px] sm:max-w-sm leading-relaxed mb-6`}
+        >
+          Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila
+          Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu.
+        </p>
+
+        <p
+          style={{ transitionDelay: '250ms' }}
+          className={`reveal ${isClosingVisible ? 'show' : ''} font-figtree text-[10px] sm:text-xs font-bold tracking-[0.18em] text-[#d4af37] uppercase mb-5`}
+        >
+          WASSALAMU&apos;ALAIKUM WR. WB.
+        </p>
+
+        <h2
+          style={{ transitionDelay: '400ms' }}
+          className={`reveal ${isClosingVisible ? 'show' : ''} font-amiri italic text-2xl sm:text-3xl text-white mb-4`}
+        >
+          Fahmi &amp; Indah
+        </h2>
+
+        <p
+          style={{ transitionDelay: '550ms' }}
+          className={`reveal ${isClosingVisible ? 'show' : ''} font-figtree text-[11px] sm:text-xs tracking-[0.25em] text-white/75`}
+        >
+          27 . 12 . 2026
+        </p>
+      </footer>
+
+      <audio ref={audioRef} src={nasheedAudio} loop preload="auto" />
+
+      <button
+        type="button"
+        onClick={toggleAudio}
+        aria-label={isPlaying ? 'Jeda Musik' : 'Putar Musik'}
+        className="fixed bottom-5 right-5 z-50 w-11 h-11 rounded-full bg-[#1e2d42]/90 backdrop-blur-md border border-white/25 text-white shadow-lg flex items-center justify-center hover:bg-[#2b4263] active:scale-95 transition-all cursor-pointer"
+      >
+        {isPlaying ? (
+          <svg
+            xmlns="http://w3.org"
+            fill="none"
+            viewBox="0 0 24 24"
+            strokeWidth={1.75}
+            stroke="currentColor"
+            className="w-5 h-5 animate-[spin_6s_linear_infinite]"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              d="M9 9l10.5-3m0 6.553v3.75a2.25 2.25 0 0 1-1.632 2.163l-1.32.377a1.803 1.803 0 1 1-.99-3.467l2.31-.66a2.25 2.25 0 0 0 1.632-2.163Zm0 0V2.25L9 5.25v10.303m0 0v3.75a2.25 2.25 0 0 1-1.632 2.163l-1.32.377a1.803 1.803 0 1 1-.99-3.467l2.31-.66A2.25 2.25 0 0 0 9 15.553Z"
+            />
+          </svg>
+        ) : (
+          <svg
+            xmlns="http://w3.org"
+            fill="none"
+            viewBox="0 0 24 24"
+            strokeWidth={1.75}
+            stroke="currentColor"
+            className="w-5 h-5 text-white/75"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              d="M17.25 9.75 19.5 12m0 0 2.25 2.25M19.5 12l2.25-2.25M19.5 12l-2.25 2.25m-10.5-6 4.72-4.72a.75.75 0 0 1 1.28.53v15.88a.75.75 0 0 1-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.009 9.009 0 0 1 2.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75Z"
+            />
+          </svg>
+        )}
+      </button>
     </main>
   );
 }

@@ -108,3 +108,41 @@
   font-family: 'Figtree', sans-serif;
 }
 
+@font-face {
+  font-family: 'Birds';
+  src: url('./assets/birds.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Coolvetica';
+  src: url('./assets/coolvetica.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+.font-birds {
+  font-family: 'Birds', cursive;
+}
+
+.font-coolvetica {
+  font-family: 'Coolvetica', sans-serif;
+}
+
+@font-face {
+  font-family: 'Amsterdam';
+  src: url('./assets/amsterdam.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+.font-amsterdam {
+  font-family: 'Amsterdam', serif;
+}
+
+
+
