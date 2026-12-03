@@ -943,13 +943,22 @@ function App() {
                 />
               </svg>
             </div>
-            <div>
+            <div className="w-full">
               <h3 className="font-figtree text-xs sm:text-sm font-bold text-[#1e2d42] mb-1">
                 Mendoakan Kedua Mempelai
               </h3>
-              <p className="font-figtree text-[11px] sm:text-xs text-[#6b7280] leading-relaxed">
-                Turut memanjatkan doa keberkahan bagi mempelai: B&acirc;rakall&acirc;hu
-                laka wa b&acirc;raka &lsquo;alaika.
+              <p className="font-figtree text-[11px] sm:text-xs text-[#6b7280] leading-relaxed mb-2">
+                Turut memanjatkan doa keberkahan bagi mempelai:
+              </p>
+              <p
+                dir="rtl"
+                className="font-amiri text-base sm:text-lg text-[#1e2d42] text-right leading-loose mb-1.5"
+              >
+                بَارَكَ اللهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ
+              </p>
+              <p className="font-figtree text-[11px] sm:text-xs text-[#6b7280] italic leading-relaxed">
+                &ldquo;Semoga Allah memberkahi kalian berdua dalam suka dan duka
+                dan semoga Allah mengumpulkan kalian di dalam kebaikan.&rdquo;
               </p>
             </div>
           </div>
