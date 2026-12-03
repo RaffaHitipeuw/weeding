@@ -14,6 +14,13 @@ import pengantinPriaImg from './assets/pengantinpria.png';
 import pengantinPerempuanImg from './assets/pengantinperempuan.png';
 
 function App() {
+  const searchParams = new URLSearchParams(window.location.search);
+  const guestName = searchParams.get('to') || 'Bapak/Ibu/Saudara/i';
+  const isGeneratorPage = searchParams.has('buat-link');
+
+  const [inputGuest, setInputGuest] = useState('');
+  const [copiedLink, setCopiedLink] = useState(false);
+
   const secondSectionRef = useRef(null);
   const quoteSectionRef = useRef(null);
   const brideSectionRef = useRef(null);
@@ -157,13 +164,95 @@ function App() {
     return () => observer.disconnect();
   }, []);
 
+  if (isGeneratorPage) {
+    const baseUrl = window.location.origin + window.location.pathname;
+    const generatedUrl = inputGuest.trim()
+      ? `${baseUrl}?to=${encodeURIComponent(inputGuest.trim())}`
+      : baseUrl;
+
+    const waMessage = `Assalamu'alaikum Wr. Wb.\n\nTanpa mengurangi rasa hormat, perkenankan kami mengundang Bapak/Ibu/Saudara/i *${
+      inputGuest.trim() || 'Tamu Undangan'
+    }* untuk menghadiri acara pernikahan kami:\n\n*Fahmi & Indah*\nAhad, 27 Desember 2026\n\nBerikut link undangan kami:\n${generatedUrl}\n\nMerupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu.\n\nWassalamu'alaikum Wr. Wb.`;
+
+    const handleCopyLink = () => {
+      navigator.clipboard.writeText(generatedUrl);
+      setCopiedLink(true);
+      setTimeout(() => setCopiedLink(false), 2000);
+    };
+
+    return (
+      <div className="min-h-dvh w-full bg-[#f4f6f9] flex items-center justify-center p-5 font-figtree">
+        <div className="w-full max-w-md bg-white rounded-3xl shadow-lg border border-[#e2e8f0] p-6 sm:p-8">
+          <p className="text-[10px] font-bold tracking-[0.2em] text-[#6e8bb0] uppercase mb-1">
+            GENERATOR UNDANGAN
+          </p>
+          <h1 className="font-amiri italic text-2xl sm:text-3xl text-[#1e2d42] mb-2">
+            Buat Link Tamu
+          </h1>
+          <p className="text-xs text-[#6b7280] mb-6 leading-relaxed">
+            Ketik nama tamu di bawah ini, lalu salin link atau langsung bagikan
+            melalui WhatsApp.
+          </p>
+
+          <label className="block text-xs font-semibold text-[#1e2d42] mb-2">
+            Nama Tamu Undangan
+          </label>
+          <input
+            type="text"
+            value={inputGuest}
+            onChange={(e) => setInputGuest(e.target.value)}
+            placeholder="Contoh: Ust. Ahmad Fauzi & Keluarga"
+            className="w-full px-4 py-3 rounded-xl border border-[#cbd5e1] text-sm text-[#1e2d42] focus:outline-none focus:border-[#4a6484] mb-5"
+          />
+
+          <label className="block text-xs font-semibold text-[#1e2d42] mb-2">
+            Hasil Link Undangan
+          </label>
+          <div className="w-full p-3 rounded-xl bg-[#f8fafc] border border-[#e2e8f0] text-xs text-[#4a6484] break-all mb-5">
+            {generatedUrl}
+          </div>
+
+          <div className="flex flex-col gap-2.5">
+            <button
+              type="button"
+              onClick={handleCopyLink}
+              className="w-full py-3 rounded-xl border border-[#4a6484] text-[#1e2d42] text-xs font-semibold hover:bg-[#f1f5f9] transition-colors cursor-pointer"
+            >
+              {copiedLink ? 'Link Berhasil Disalin!' : 'Salin Link Undangan'}
+            </button>
+
+            <a
+              href={`https://wa.me{encodeURIComponent(waMessage)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full py-3 rounded-xl bg-[#243b5e] text-white text-xs font-semibold text-center hover:bg-[#1e2d42] transition-colors"
+            >
+              Kirim Langsung via WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <main className="relative">
-      <section
-        className="hero-section sticky top-0 z-0"
-        style={{ backgroundImage: `url(${bgUtama})` }}
-      >
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+    <section
+      className="hero-section sticky top-0 z-0"
+      style={{ backgroundImage: `url(${bgUtama})` }}
+    >
+      <div className="absolute bottom-22 left-1/2 -translate-x-1/2 w-full max-w-xs px-4 text-center">
+        <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl py-3 px-4 shadow-lg">
+          <p className="font-figtree text-[10px] tracking-[0.18em] text-blue-100/80 uppercase mb-1">
+            Kepada Yth.
+          </p>
+          <p className="font-amiri text-base sm:text-lg text-white font-semibold leading-snug">
+            {guestName}
+          </p>
+        </div>
+      </div>
+
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
           <svg
             xmlns="http://w3.org"
             fill="none"
