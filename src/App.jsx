@@ -10,6 +10,8 @@ import journeyBg from './assets/bgjourney.png';
 import masjidImg from './assets/masjid.png';
 import auditoriumImg from './assets/auditorium.png';
 import nasheedAudio from './assets/nasheed.mp3';
+import pengantinPriaImg from './assets/pengantinpria.png';
+import pengantinPerempuanImg from './assets/pengantinperempuan.png';
 
 function App() {
   const secondSectionRef = useRef(null);
@@ -87,7 +89,7 @@ function App() {
   });
 
   useEffect(() => {
-    const targetDate = new Date('2026-12-27T08:00:00+07:00').getTime();
+    const targetDate = new Date('2026-12-27T07:00:00+07:00').getTime();
 
     const updateTimer = () => {
       const now = Date.now();
@@ -297,7 +299,7 @@ function App() {
           style={{ transitionDelay: '400ms' }}
           className={`reveal ${isBrideVisible ? 'show' : ''} font-figtree text-[11px] sm:text-xs text-[#2b4263] max-w-[290px] sm:max-w-xs leading-relaxed mb-7`}
         >
-          <span className="font-semibold">Assalamualaikum Wr. Wb.</span>
+          <span className="font-semibold">Assalamu'alaikum <br /> warahmatullahi wabarakatuh</span>
           <br />
           Dengan memohon Rahmat &amp; Ridho Allah SWT, kami bermaksud
           mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara pernikahan kami:
@@ -314,31 +316,36 @@ function App() {
           style={{ transitionDelay: '700ms' }}
           className={`reveal ${isBrideVisible ? 'show' : ''} w-48 h-64 sm:w-56 sm:h-72 rounded-full bg-white border-[1.5px] border-[#4a6484] shadow-inner overflow-hidden mb-6 flex items-center justify-center`}
         >
+          <img
+            src={pengantinPriaImg}
+            alt="Fahmi Zulfikar"
+            className="w-full h-full object-cover object-top"
+          />
         </div>
 
         <h4
           style={{ transitionDelay: '850ms' }}
           className={`reveal ${isBrideVisible ? 'show' : ''} font-aston text-4xl sm:text-5xl text-[#4a6484] leading-none mb-2`}
         >
-          Indah
+          Fahmi
         </h4>
 
         <p
           style={{ transitionDelay: '950ms' }}
           className={`reveal ${isBrideVisible ? 'show' : ''} font-bodoni text-sm sm:text-base text-[#2b4263] mb-2`}
         >
-          Nuril Fajri Indah Imaniyah, S.Ag
+          Fahmi Zulfikar, S.Ag
         </p>
 
         <p
           style={{ transitionDelay: '1050ms' }}
           className={`reveal ${isBrideVisible ? 'show' : ''} font-bodoni text-[11px] sm:text-xs text-[#6e8bb0] leading-relaxed`}
         >
-          Putri Pertama dari
+          Putra Kelima dari
           <br />
-          Bapak Afdlol
+          Bapak Markun Rukmana
           <br />
-          &amp; Ibu Maria Ulfah, S.Pd.I.
+          &amp; Ibu Wida Ningsih
         </p>
       </section>
 
@@ -358,31 +365,36 @@ function App() {
           style={{ transitionDelay: '300ms' }}
           className={`reveal ${isGroomVisible ? 'show' : ''} w-48 h-64 sm:w-56 sm:h-72 rounded-full bg-white border-[1.5px] border-[#4a6484] shadow-inner overflow-hidden mb-6 flex items-center justify-center`}
         >
+          <img
+            src={pengantinPerempuanImg}
+            alt="Nuril Fajri Indah Imaniyah"
+            className="w-full h-full object-cover object-top"
+          />
         </div>
 
         <h4
           style={{ transitionDelay: '450ms' }}
           className={`reveal ${isGroomVisible ? 'show' : ''} font-aston text-4xl sm:text-5xl text-[#4a6484] leading-none mb-2`}
         >
-          Fahmi
+          Indah
         </h4>
 
         <p
           style={{ transitionDelay: '600ms' }}
           className={`reveal ${isGroomVisible ? 'show' : ''} font-bodoni text-sm sm:text-base text-[#2b4263] mb-2`}
         >
-          Fahmi Zulfikar, S.Ag
+          Nuril Fajri Indah Imaniyah, S.Ag
         </p>
 
         <p
           style={{ transitionDelay: '750ms' }}
           className={`reveal ${isGroomVisible ? 'show' : ''} font-bodoni text-[11px] sm:text-xs text-[#6e8bb0] leading-relaxed`}
         >
-          Putra Kelima dari
+          Putri Pertama dari
           <br />
-          Bapak Markus Rukmana
+          Bapak Afdlol
           <br />
-          &amp; Ibu Wida Ningsih
+          &amp; Ibu Maria Ulfah, S.Pd.I.
         </p>
       </section>
 
@@ -435,7 +447,7 @@ function App() {
 
             <div>
               <h3 className="font-bodoni text-[#2b4263] text-xs sm:text-sm mb-1">
-                Lamaran
+                Dari Garut menuju Lamongan.
               </h3>
               <p className="font-coolvetica mb-3">
                 Pada 7 September 2025, sebuah perjalanan dari Garut menuju
@@ -589,7 +601,7 @@ function App() {
           </p>
 
           <a
-            href="https://google.com"
+            href="https://www.google.com/maps/search/?api=1&query=Masjid+Jami'+At+Taqwa+Paciran+Lamongan"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full border border-[#4a6484] text-[#1e2d42] font-figtree text-xs font-semibold hover:bg-[#4a6484] hover:text-white transition-colors"
@@ -646,7 +658,7 @@ function App() {
           </p>
 
           <a
-            href="https://google.com"
+            href="https://www.google.com/maps/search/?api=1&query=Aula+KH.+Abd.+Rahman+Syamsuri+Paciran+Lamongan"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full border border-[#4a6484] text-[#1e2d42] font-figtree text-xs font-semibold hover:bg-[#4a6484] hover:text-white transition-colors"
@@ -1050,7 +1062,7 @@ function App() {
           </svg>
         )}
       </button>
-    </main>
+    </main> 
   );
 }
 
