@@ -1004,7 +1004,7 @@ function App() {
           style={{ transitionDelay: '250ms' }}
           className={`reveal ${isClosingVisible ? 'show' : ''} font-figtree text-[10px] sm:text-xs font-bold tracking-[0.18em] text-[#d4af37] uppercase mb-5`}
         >
-          WASSALAMU&apos;ALAIKUM WR. WB.
+          Wa'alaikumussalam warahmatullahi wabarakatuh
         </p>
 
         <h2
